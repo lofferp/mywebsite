@@ -1,25 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My First Website</title>
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
-    <header><h1>Hello, I’m Loffer</h1></header>
-    <section id="about">
-      <h2>About Me</h2>
-      <p>I am man of my word, meaning I am the Man.</p>
-    </section>
-    <section id="contact">
-      <h2>Contact</h2>
-      <form>
-        <input type="text" placeholder="Your name">
-        <input type="email" placeholder="Your email">
-        <button type="submit">Send</button>
-      </form>
-    </section>
-    <footer>© 2025 loffer</footer>
-  </body>
-</html>
+<form id="rsvpForm">
+  <label>Name: <input type="text" name="name" required></label>
+  <label>Email: <input type="email" name="email" required></label>
+  <label>Plus One: <input type="text" name="plusOne"></label>
+  <button type="submit">Send RSVP</button>
+</form>
+
+<p id="status"></p>
+
+<script>
+document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const data = {
+    name: form.name.value,
+    email: form.email.value,
+    plusOne: form.plusOne.value
+  };
+  const endpoint = 'https://script.google.com/macros/s/AKfycbzfVOehIkk8_jV-3NzrYnPZybEEwq_XLRc9WazhMAPWx8hTEJ1JUS4ufbRbvLkvn9cF/execYOUR_WEB_APP_URL'; // paste Apps Script URL here
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      mode: 'no-cors', // Apps Script will still record the row
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    document.getElementById('status').textContent = "Thanks! You're on the list.";
+    form.reset();
+  } catch (err) {
+    document.getElementById('status').textContent = "Something went wrong.";
+  }
+});
+</script>
